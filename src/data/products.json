@@ -1,0 +1,69 @@
+[
+  {
+    "id": 2,
+    "title": "Pantalón deportivo hombre",
+    "description": "Pantalón jogger de algodón con bolsillos laterales y cintura elasticada.",
+    "code": "PANT-101",
+    "price": 24.9,
+    "status": "active",
+    "stock": 80,
+    "category": "ropa",
+    "thumbnails": [
+      "https://midominio.com/images/productos/pant-101-front.jpg",
+      "https://midominio.com/images/productos/pant-101-back.jpg"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Polerón con capucha",
+    "description": "Polerón unisex con capucha y cierre, interior afelpado ideal para invierno.",
+    "code": "HOODIE-420",
+    "price": 39.9,
+    "status": "active",
+    "stock": 100,
+    "category": "ropa",
+    "thumbnails": [
+      "https://midominio.com/images/productos/hoodie-420-front.jpg",
+      "https://midominio.com/images/productos/hoodie-420-back.jpg"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Mochila urbana 20L",
+    "description": "Mochila resistente al agua con compartimento para notebook de hasta 15 pulgadas.",
+    "code": "BAG-310",
+    "price": 34.5,
+    "status": "active",
+    "stock": 60,
+    "category": "accesorios",
+    "thumbnails": [
+      "https://midominio.com/images/productos/bag-310-front.jpg",
+      "https://midominio.com/images/productos/bag-310-inside.jpg"
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Zapatillas running",
+    "description": "Zapatillas deportivas ligeras con suela antideslizante para entrenamiento diario.",
+    "code": "SHOES-205",
+    "price": 59.99,
+    "status": "active",
+    "stock": 45,
+    "category": "calzado",
+    "thumbnails": [
+      "https://midominio.com/images/productos/shoes-205-1.jpg",
+      "https://midominio.com/images/productos/shoes-205-2.jpg"
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Poleron Lewis Hamilton mission 44",
+    "description": "Poleron negro talla L",
+    "code": "44",
+    "price": 56990,
+    "status": true,
+    "stock": 100,
+    "category": "Poleron",
+    "thumbnails": []
+  }
+]

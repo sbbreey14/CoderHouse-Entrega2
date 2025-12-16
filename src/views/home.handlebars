@@ -1,0 +1,17 @@
+<h1>Lista de Productos</h1>
+<p style="margin-bottom: 20px; color: #666;">Vista estática - Los productos no se actualizan en tiempo real</p>
+
+<div class="products-list">
+    {{#each products}}
+    <div class="product-card">
+        <h3>{{this.title}}</h3>
+        <p>{{this.description}}</p>
+        <p class="price">${{this.price}}</p>
+        <p>Categoría: {{this.category}}</p>
+        <p class="stock">Stock: {{this.stock}}</p>
+        <p>Código: {{this.code}}</p>
+    </div>
+    {{else}}
+    <p>No hay productos disponibles</p>
+    {{/each}}
+</div>

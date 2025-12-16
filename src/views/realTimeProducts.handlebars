@@ -1,0 +1,99 @@
+<h1>Productos en Tiempo Real</h1>
+<p style="margin-bottom: 20px; color: #666;">Vista con WebSockets - Los productos se actualizan automáticamente</p>
+
+<!-- agregar productos -->
+<div class="form-container">
+    <h2>Agregar Nuevo Producto</h2>
+    <form id="productForm">
+        <div class="form-group">
+            <label for="title">Título:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+            <label for="description">Descripción:</label>
+            <input type="text" id="description" name="description" required>
+        </div>
+        <div class="form-group">
+            <label for="code">Código:</label>
+            <input type="text" id="code" name="code" required>
+        </div>
+        <div class="form-group">
+            <label for="price">Precio:</label>
+            <input type="number" id="price" name="price" step="0.01" required>
+        </div>
+        <div class="form-group">
+            <label for="stock">Stock:</label>
+            <input type="number" id="stock" name="stock" required>
+        </div>
+        <div class="form-group">
+            <label for="category">Categoría:</label>
+            <input type="text" id="category" name="category" required>
+        </div>
+        <button type="submit" class="btn-submit">Agregar Producto</button>
+    </form>
+</div>
+
+<!-- lista de productos -->
+<div class="products-list" id="productsList">
+    {{#each products}}
+    <div class="product-card" id="product-{{this.id}}">
+        <h3>{{this.title}}</h3>
+        <p>{{this.description}}</p>
+        <p class="price">${{this.price}}</p>
+        <p>Categoría: {{this.category}}</p>
+        <p class="stock">Stock: {{this.stock}}</p>
+        <p>Código: {{this.code}}</p>
+        <button class="btn-delete" onclick="deleteProduct({{this.id}})">Eliminar</button>
+    </div>
+    {{else}}
+    <p id="noProducts">No hay productos disponibles</p>
+    {{/each}}
+</div>
+
+<!-- socket cliente -->
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+
+    socket.on('updateProducts', (products) => {
+        const productsList = document.getElementById('productsList');
+        
+        if (products.length === 0) {
+            productsList.innerHTML = '<p id="noProducts">No hay productos disponibles</p>';
+            return;
+        }
+
+        productsList.innerHTML = products.map(product => `
+            <div class="product-card" id="product-${product.id}">
+                <h3>${product.title}</h3>
+                <p>${product.description}</p>
+                <p class="price">$${product.price}</p>
+                <p>Categoría: ${product.category}</p>
+                <p class="stock">Stock: ${product.stock}</p>
+                <p>Código: ${product.code}</p>
+                <button class="btn-delete" onclick="deleteProduct(${product.id})">Eliminar</button>
+            </div>
+        `).join('');
+    });
+
+    document.getElementById('productForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const product = {
+            title: document.getElementById('title').value,
+            description: document.getElementById('description').value,
+            code: document.getElementById('code').value,
+            price: parseFloat(document.getElementById('price').value),
+            stock: parseInt(document.getElementById('stock').value),
+            category: document.getElementById('category').value
+        };
+
+        socket.emit('newProduct', product);
+        
+        document.getElementById('productForm').reset();
+    });
+
+    function deleteProduct(id) {
+        socket.emit('deleteProduct', id);
+    }
+</script>
